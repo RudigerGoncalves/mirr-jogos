@@ -1,0 +1,16 @@
+# Segredos e ambiente
+.env
+.env.*
+.dev.vars
+
+# Dados do SISDAM (devem ficar fora deste projeto)
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+
+# Dependências / build / sistema
+node_modules/
+.wrangler/
+.DS_Store
+Thumbs.db

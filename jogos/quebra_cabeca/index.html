@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quebra-Cabeça Museológico</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+
+<body>
+  <header>
+    <a class="btn voltar" href="../index.html">← Voltar</a>
+    <!-- <div class="brand">
+      <img src="../img_sistema/mirr_simples.jpeg" alt="Logo do MIRR" width="56" height="56">
+
+      <span class="brand-text">
+        <strong>Museu Integrado de Roraima - MIRR</strong>
+        <span>Divisão de Educação e Divulgação - DED</span>
+      </span>
+    </div> -->
+
+    <div class="controls">
+      <div class="control-group">
+        <select id="pieceSelect" aria-label="Escolher peça"></select>
+        <select id="diffSelect" aria-label="Dificuldade">
+          <option value="3">Fácil (3×3)</option>
+          <option value="4" selected>Médio (4×4)</option>
+          <option value="5">Difícil (5×5)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button id="guideBtn" type="button">Guia / Sombra</button>
+        <button id="previewBtn" type="button">Ver imagem</button>
+        <button id="restartBtn" class="primary" type="button">Reiniciar</button>
+        <!-- <label class="btn" title="Testar com foto própria">
+          Foto local
+          <input id="fileInput" type="file" accept="image/*" />
+        </label> -->
+      </div>
+    </div>
+
+    <div class="stats">
+      <span>Peças: <strong id="countStat">0/0</strong></span>
+      <span>Tempo: <strong id="timeStat">00:00</strong></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="board-panel">
+      <div class="board-title">
+        <span>Acervo em Jogo</span>
+        <h1>Quebra-Cabeça</h1>
+      </div>
+      <div id="boardStage" class="board-stage">
+        <canvas id="gridCanvas" class="layer"></canvas>
+        <canvas id="guideCanvas" class="layer"></canvas>
+        <canvas id="previewCanvas" class="layer"></canvas>
+      </div>
+    </section>
+
+    <aside class="tray-panel">
+      <div class="tray-header">
+        <h2>Bandeja de peças</h2>
+        <div class="tray-filters">
+          <button id="filterAll" class="active" type="button">Todas</button>
+          <button id="filterEdges" type="button">Apenas bordas</button>
+        </div>
+      </div>
+      <div id="trayGrid" class="tray-grid"></div>
+    </aside>
+  </main>
+
+  <!-- Painel de conclusão quebra-cabeça -->
+  <dialog id="infoModal">
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+        <h2 id="modalTitle" style="margin:0;font-size:1.2rem;"></h2>
+        <span id="modalTime" style="font-size:0.88rem;color:var(--ok);font-weight:600;"></span>
+      </div>
+      <div class="modal-colunas">
+      <div class="modal-coluna">
+        <img id="modalImg" class="modal-img" alt="" />
+        <div class="meta-grid">
+          <div class="meta-box"><small>Período / Ano</small><strong id="modalYear"></strong></div>
+          <div class="meta-box"><small>Origem</small><strong id="modalOrigin"></strong></div>
+          <div class="meta-box"><small>Material</small><strong id="modalMaterial"></strong></div>
+          <div class="meta-box"><small>Classificação</small><strong id="modalCategory"></strong></div>
+        </div>
+      </div>
+      <div class="modal-coluna">
+        <div class="curiosidade">
+          <h3>Parabésns!!!</h3>
+          <p id="modalCuriosity"></p>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button id="modalReplay" type="button">Jogar novamente</button>
+      <button id="modalNextDiff" type="button">Próximo nível</button>
+      <button id="modalNextPiece" class="primary" type="button">Escolher outra peça</button>
+    </div>
+  </dialog>
+
+  <script src="js/acervo.js"></script>
+  <script src="js/som.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/tabuleiro.js"></script>
+  <script src="js/pecas.js"></script>
+  <script src="js/festa.js"></script>
+  <script src="js/mascote.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
