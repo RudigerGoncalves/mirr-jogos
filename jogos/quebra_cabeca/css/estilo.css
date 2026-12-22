@@ -133,11 +133,18 @@ input[type="file"] { display: none; }
 .stats strong { color: var(--ink); }
 
 @media (max-width: 480px) {
+  /* celular: Voltar e contadores na mesma linha (economiza altura) */
   header {
-    grid-template-columns: 1fr;
-    grid-template-areas: "voltar" "brand" "stats" "controls";
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "voltar stats" "controls controls";
+    gap: 10px 12px;
+    padding: 10px 14px;
   }
-  .stats { justify-self: start; }
+  .stats { justify-self: end; font-size: 0.8rem; gap: 6px; }
+  .stats > span { padding: 5px 9px; }
+  .control-group { width: 100%; }
+  header select { max-width: 100%; flex: 1 1 140px; min-width: 0; }
+  header button { flex: 1 1 auto; }
 }
 
 main {
@@ -154,7 +161,12 @@ main {
 }
 
 @media (max-width: 960px) {
-  main { grid-template-columns: 1fr; align-content: start; }
+  main { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .board-panel, .tray-panel { min-width: 0; }
+}
+@media (max-width: 480px) {
+  main { padding: 10px; gap: 10px; }
+  main .board-panel { padding: 10px; min-height: 0; }
 }
 
 .board-panel {
