@@ -109,3 +109,21 @@ a.jogo:focus-visible { box-shadow: 0 0 0 4px rgba(47, 93, 80, 0.35), var(--shado
   box-shadow: none;
 }
 .jogo.em-breve .jogo-nome { color: var(--muted); }
+
+/* ===== Muirá espiando pelas laterais ===== */
+body { overflow-x: hidden; }
+#espiao[data-muira] {
+  left: auto;
+  bottom: auto;
+  width: clamp(130px, 22vw, 280px);
+  visibility: hidden; /* o espiar.js mostra quando posiciona */
+}
+.espiao-mao {
+  position: fixed;
+  z-index: 61;
+  width: clamp(52px, 8vw, 104px);
+  pointer-events: none;
+  visibility: hidden;
+}
+.espiao-mao svg { display: block; width: 100%; height: auto; overflow: visible; }
+#espiao .mu-patas { display: none; }

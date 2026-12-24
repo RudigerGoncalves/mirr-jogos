@@ -2,6 +2,7 @@
 const festa = { timers: [], frame: null, camada: null };
 
 function pararFesta() {
+  window.dispatchEvent(new Event("muira:descansar"));
   festa.timers.forEach(clearTimeout);
   festa.timers = [];
   cancelAnimationFrame(festa.frame);
@@ -20,6 +21,7 @@ function iniciarFesta(aoTerminar) {
   pararFesta();
   el.boardStage.classList.add("celebrate");
   tocarFanfarra();
+  window.dispatchEvent(new Event("muira:festejar"));
 
   // Onda diagonal: cada peça brilha um pouco depois da anterior
   for (const p of state.pieces) {

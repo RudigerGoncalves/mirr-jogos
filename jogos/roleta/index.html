@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roleta de Animais - Museu Integrado de Roraima</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+
+<body>
+  <header>
+    <a class="btn voltar" href="../index.html">← Voltar</a>
+
+    <div class="stats">
+      <span>Acertos: <strong id="score">0</strong></span>
+      <span>Jogadas: <strong id="plays">0</strong></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="game-panel">
+      <div class="game-title">
+        <span>Acervo em Jogo</span>
+        <h1>Roleta de Animais</h1>
+        <div data-muira class="muira"></div>
+      </div>
+      <p class="hint">Trave as 3 faixas para formar o mesmo animal.</p>
+
+      <div class="board" role="group" aria-label="Roleta">
+        <div class="reel" id="reel-0" role="button" tabindex="0" aria-label="Travar faixa 1"></div>
+        <div class="reel" id="reel-1" role="button" tabindex="0" aria-label="Travar faixa 2"></div>
+        <div class="reel" id="reel-2" role="button" tabindex="0" aria-label="Travar faixa 3"></div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-0" type="button">Travar 1</button>
+        <button id="btn-1" type="button">Travar 2</button>
+        <button id="btn-2" type="button">Travar 3</button>
+      </div>
+      <button id="restartBtn" class="primary" type="button">Nova rodada</button>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Painel de conclusão da roleta -->
+  <dialog id="infoModal">
+    <div class="modal-body">
+      <h2 id="modalTitle"></h2>
+      <div class="modal-colunas">
+        <div class="modal-coluna">
+          <img id="modalImg" class="modal-img" alt="" />
+          <div class="meta-grid">
+            <div class="meta-box"><small>Nome científico</small><strong><em id="modalScience"></em></strong></div>
+            <div class="meta-box"><small>Classe</small><strong id="modalClass"></strong></div>
+            <div class="meta-box"><small>Alimentação</small><strong id="modalFood"></strong></div>
+            <div class="meta-box"><small>Onde vive</small><strong id="modalHabitat"></strong></div>
+          </div>
+        </div>
+        <div class="modal-coluna">
+          <div class="curiosidade">
+            <h3>Parabéns!!!</h3>
+            <p id="modalCuriosity"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button id="modalClose" type="button">Fechar</button>
+      <button id="modalReplay" class="primary" type="button">Jogar novamente</button>
+    </div>
+  </dialog>
+
+  <script src="../animacao_infantil/muira.js"></script>
+  <script src="js/acervo.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

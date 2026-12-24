@@ -18,7 +18,7 @@
   </header> -->
 
   <main>
-    <h1>Jogos do Museu</h1>
+    <h1>Jogos do Museu Integrado de Roraima</h1>
     <p class="lead">Escolha um jogo para começar</p>
 
     <nav class="jogos" aria-label="Jogos disponíveis">
@@ -28,15 +28,17 @@
         <span class="jogo-desc">Monte as peças do acervo</span>
       </a>
 
-      <!-- Quando a roleta estiver pronta: trocar este <div> por
-           <a class="jogo" href="roleta/"> e remover aria-disabled e a classe "em-breve" -->
-      <div class="jogo em-breve" aria-disabled="true">
+      <a class="jogo" href="roleta/index.html">
         <span class="jogo-icone" aria-hidden="true">🎡</span>
         <span class="jogo-nome">Roleta</span>
-        <span class="jogo-desc">Em breve</span>
-      </div>
+        <span class="jogo-desc">Alinhe os animais</span>
+      </a>
     </nav>
   </main>
+  <!-- Muirá espiando pelas laterais -->
+  <div id="espiao" data-muira></div>
+  <script src="animacao_infantil/muira.js"></script>
+  <script src="animacao_infantil/espiar.js"></script>
 </body>
 
 </html>

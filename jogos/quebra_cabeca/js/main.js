@@ -50,6 +50,8 @@ el.filterEdges.addEventListener("click", () => {
 // ao fechar a ficha (botões ou tecla Esc) o tamanduá vai embora
 // el.modal.addEventListener("close", pararMascote);
 
+el.modal.addEventListener("close", () => window.dispatchEvent(new Event("muira:descansar")));
+
 el.modalReplay.addEventListener("click", () => {
   el.modal.close();
   initGame({ preview: true });

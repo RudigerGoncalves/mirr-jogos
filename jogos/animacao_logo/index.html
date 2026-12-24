@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muiraquitã - Museu Integrado de Roraima</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: radial-gradient(circle at 50% 40%, #f4f7f2, #c3cbc1);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    svg { width: min(92vw, 82vh); height: auto; overflow: visible; }
+
+    button {
+      padding: 10px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: #00913f;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* anel que se desenha */
+    .anel {
+      fill: none;
+      stroke: url(#jade);
+      stroke-width: 28;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: desenhar 1.6s ease-in-out forwards;
+    }
+
+    /* metades do sapo emergem e se encaixam */
+    .metade { fill: url(#jade); opacity: 0; }
+    .esq { animation: entrar-esq 1.4s 1.2s cubic-bezier(.2, .8, .3, 1.15) forwards; }
+    .dir { animation: entrar-dir 1.4s 1.2s cubic-bezier(.2, .8, .3, 1.15) forwards; }
+
+    /* a lua cai no olho */
+    .lua {
+      opacity: 0;
+      animation: cair .9s 2.6s cubic-bezier(.4, 0, .6, 1.4) forwards;
+    }
+
+    .pupila {
+      fill: url(#jade);
+      transform-origin: 513.5px 325px;
+      animation: piscar 4s 4s infinite;
+    }
+
+    .onda {
+      fill: none;
+      stroke: #00913f;
+      stroke-width: 4;
+      opacity: 0;
+      transform-origin: 513.5px 880px;
+      animation: ondular 1.8s ease-out forwards;
+    }
+
+    .nome {
+      font-weight: bold;
+      font-size: 47px;
+      fill: #111;
+      opacity: 0;
+      animation: surgir 1.2s 3.4s forwards;
+    }
+
+    #sapo { transform-origin: 513.5px 890px; cursor: pointer; }
+    #sapo.respirando { animation: respirar 3.5s ease-in-out infinite; }
+    #sapo.pulando { animation: pular 1s ease-in-out; }
+
+    @keyframes desenhar { to { stroke-dashoffset: 0; } }
+    @keyframes entrar-esq {
+      from { opacity: 0; transform: translate(-90px, 160px) rotate(-8deg); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes entrar-dir {
+      from { opacity: 0; transform: translate(90px, 160px) rotate(8deg); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes cair {
+      from { opacity: 0; transform: translateY(-260px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes piscar {
+      0%, 90%, 100% { transform: scaleY(1); }
+      94% { transform: scaleY(.08); }
+    }
+    @keyframes ondular {
+      0% { opacity: .8; transform: scale(.2); }
+      100% { opacity: 0; transform: scale(1.6); }
+    }
+    @keyframes surgir { to { opacity: 1; } }
+    @keyframes respirar { 50% { transform: scale(1.018, 1.025); } }
+    @keyframes pular {
+      0%, 100% { transform: none; }
+      18% { transform: scale(1.08, .86); }
+      48% { transform: translateY(-110px) scale(.94, 1.08); }
+      78% { transform: scale(1.07, .9); }
+      90% { transform: scale(.98, 1.03); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .anel { stroke-dashoffset: 0; }
+      .metade, .lua, .nome { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <svg id="logo" viewBox="0 0 1024 1024" role="img" aria-label="Logo do Museu Integrado de Roraima">
+    <defs>
+      <linearGradient id="jade" gradientUnits="userSpaceOnUse" x1="150" y1="100" x2="870" y2="920">
+        <stop offset="0" stop-color="#5cc878" />
+        <stop offset=".35" stop-color="#00913f" />
+        <stop offset=".55" stop-color="#2fae58" />
+        <stop offset="1" stop-color="#00742f" />
+      </linearGradient>
+      <!-- metade esquerda; a direita é o espelho dela -->
+      <path id="meio-sapo" d="M509 134 C370 138 255 225 182 331 C245 420 330 473 425 492 L425 618 L275 453
+        C250 442 225 434 205 435 C160 437 140 475 140 530 C170 730 300 870 506 890 L509 820
+        C360 810 250 690 229 532 L430 760 L482 763 L509 727 L509 430 C420 425 340 390 284 334
+        C340 265 420 222 509 218 Z" />
+      <path id="arco-nome" d="M150 790 A456 456 0 0 0 886 773" />
+    </defs>
+
+    <circle class="anel" cx="512" cy="512" r="485" pathLength="1" transform="rotate(-90 512 512)" />
+
+    <ellipse class="onda" cx="513.5" cy="880" rx="260" ry="45" style="animation-delay: 1.2s" />
+    <ellipse class="onda" cx="513.5" cy="880" rx="260" ry="45" style="animation-delay: 1.6s" />
+    <ellipse class="onda" cx="513.5" cy="880" rx="260" ry="45" style="animation-delay: 2s" />
+
+    <g id="sapo">
+      <g class="metade esq"><use href="#meio-sapo" /></g>
+      <g class="metade dir"><use href="#meio-sapo" transform="matrix(-1 0 0 1 1027 0)" /></g>
+      <g id="olhar">
+        <g class="lua"><circle class="pupila" cx="513.5" cy="325" r="88" /></g>
+      </g>
+    </g>
+
+    <text class="nome">
+      <textPath href="#arco-nome" textLength="850" lengthAdjust="spacingAndGlyphs">MUSEU INTEGRADO DE RORAIMA</textPath>
+    </text>
+  </svg>
+
+  <button type="button" id="repetir">Ver de novo</button>
+
+  <script>
+    const logo = document.getElementById('logo');
+    const sapo = document.getElementById('sapo');
+    const olhar = document.getElementById('olhar');
+
+    // depois da entrada, o sapo fica "respirando"
+    let espera = setTimeout(() => sapo.classList.add('respirando'), 3600);
+
+    sapo.addEventListener('click', () => {
+      sapo.classList.remove('respirando');
+      sapo.classList.add('pulando');
+    });
+
+    sapo.addEventListener('animationend', (e) => {
+      if (e.animationName !== 'pular') return;
+      sapo.classList.replace('pulando', 'respirando');
+    });
+
+    // o olho acompanha o mouse ou o dedo
+    addEventListener('pointermove', (e) => {
+      const r = logo.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height * 0.32);
+      const forca = Math.min(Math.hypot(dx, dy) / 10, 18);
+      const angulo = Math.atan2(dy, dx);
+      olhar.setAttribute('transform',
+        `translate(${Math.cos(angulo) * forca} ${Math.sin(angulo) * forca * 0.5})`);
+    });
+
+    document.getElementById('repetir').addEventListener('click', () => {
+      clearTimeout(espera);
+      sapo.classList.remove('respirando', 'pulando');
+      logo.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); });
+      espera = setTimeout(() => sapo.classList.add('respirando'), 3600);
+    });
+  </script>
+</body>
+
+</html>

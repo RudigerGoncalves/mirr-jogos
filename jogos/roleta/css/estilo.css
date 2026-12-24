@@ -1,0 +1,258 @@
+:root {
+  --bg: #f4f1ea;
+  --surface: #fffdf9;
+  --surface-2: #ebe5d8;
+  --ink: #1f2421;
+  --muted: #5c635d;
+  --accent: #2f5d50;
+  --accent-ink: #ffffff;
+  --border: #d8d0c0;
+  --ok: #2b7a4b;
+  --err: #b42318;
+  --shadow: 0 10px 30px rgba(31, 36, 33, 0.08);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(ellipse farthest-corner at 50% 42%,
+      #ffffff 0%,
+      #f3f5ef 28%,
+      #c9d5c7 58%,
+      #5d7a6b 85%,
+      #2c4a3e 100%)
+    fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn, button {
+  font: inherit;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 7px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover, button:hover:not(:disabled) { background: var(--surface-2); }
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+button.primary:hover { background: var(--accent); filter: brightness(1.06); }
+button:disabled { cursor: default; opacity: 0.65; }
+
+.stats {
+  display: flex;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.stats > span {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+.stats strong { color: var(--ink); }
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.game-panel {
+  width: min(100%, 460px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.game-title { text-align: center; }
+.game-title span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.game-title h1 {
+  margin: 2px 0 0;
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.hint {
+  margin: 8px 0 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+/* moldura dourada, como no quebra-cabeça */
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #fff;
+  padding: 6px;
+  border: 3px solid #b8955a;
+  border-radius: 12px;
+}
+
+.reel {
+  width: 100%;
+  aspect-ratio: 3 / 1; /* cada faixa é 1/3 de uma imagem quadrada */
+  border-radius: 8px;
+  background-repeat: no-repeat;
+  background-size: 100% 300%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.reel:active { transform: scale(0.99); }
+.reel:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.reel.locked { border-color: var(--ok); }
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.controls button { padding: 10px 6px; }
+#restartBtn { width: 100%; margin-top: 8px; padding: 10px; }
+
+.status {
+  margin-top: 12px;
+  min-height: 24px;
+  text-align: center;
+  font-weight: 700;
+}
+.status.ok { color: var(--ok); }
+.status.err { color: var(--err); }
+
+@media (max-width: 480px) {
+  header { padding: 10px 14px; }
+  .stats { font-size: 0.8rem; gap: 6px; }
+  .stats > span { padding: 5px 9px; }
+  main { padding: 10px; align-items: flex-start; }
+  .game-panel { padding: 12px; }
+}
+
+/* Modal de ficha museológica */
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0;
+  max-width: 560px;
+  width: calc(100% - 24px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+}
+dialog::backdrop {
+  background: rgba(20, 24, 21, 0.55);
+  backdrop-filter: blur(2px);
+}
+.modal-body { padding: 20px; display: grid; gap: 12px; }
+.modal-img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  background: var(--bg);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  font-size: 0.88rem;
+}
+.meta-box {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.meta-box small { display: block; color: var(--muted); font-size: 0.75rem; }
+.curiosidade {
+  background: #eef4f1;
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 0 20px 18px;
+}
+
+/* ===== Ficha em duas colunas ===== */
+dialog { max-width: 1200px; }
+.modal-coluna .modal-img { max-height: 50vh; }
+.modal-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.modal-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.modal-coluna .curiosidade {
+  flex: 1; /* mesma altura da coluna da esquerda */
+  padding: 16px 18px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.curiosidade h3 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--accent);
+}
+.curiosidade p { margin: 0; white-space: pre-line; } /* respeita as quebras de linha do texto */
+@media (max-width: 700px) {
+  .modal-colunas { grid-template-columns: 1fr; }
+}
+
+#modalTitle { margin: 0; font-size: 1.2rem; }
+dialog[open] { animation: surgirFicha 0.45s ease-out; }
+@keyframes surgirFicha { from { opacity: 0; transform: translateY(30px) scale(0.95); } }
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
